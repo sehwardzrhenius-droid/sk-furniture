@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SK Furniture — Premium Furniture Showroom, Vilathikulam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   SK FURNITURE — single-file site
+   ============================================================ */
+:root {
+  --color-bg: #fbf9f7;
+  --color-bg-alt: #f5f3f1;
+  --color-white: #ffffff;
+  --color-text: #1b1c1b;
+  --color-text-muted: #656461;
+  --color-nav-link: #444748;
+  --color-border: rgba(196, 199, 199, 0.3);
+  --color-black: #000000;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --max-width: 1280px;
+  --side-pad: 64px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-nav: 0 1px 2px rgba(0,0,0,0.05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; font-size: 14px; }
+.container { max-width: var(--max-width); margin: 0 auto; padding-left: var(--side-pad); padding-right: var(--side-pad); }
+.eyebrow { font-family: var(--font-body); font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; }
+h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; }
+
+/* Sections stack in one continuous scrolling page */
+.page { display: block; scroll-margin-top: 80px; }
+.page + .page { border-top: 1px solid var(--color-border); }
+
+/* ---------- Top Nav ---------- */
+.topnav { position: sticky; top: 0; z-index: 100; background: rgba(251, 249, 247, 0.9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--color-border); box-shadow: var(--shadow-nav); }
+.topnav .container { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+.logo { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--color-text); white-space: nowrap; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-nav-link); padding-bottom: 6px; transition: color 0.15s ease; cursor: pointer; }
+.nav-links a:hover { color: var(--color-text); }
+.nav-links a.active { color: var(--color-text); font-weight: 700; border-bottom: 2px solid var(--color-text); }
+.nav-actions { display: flex; align-items: center; gap: 16px; }
+.icon-btn { background: none; border: none; width: 18px; height: 18px; color: var(--color-text); display: inline-flex; }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; border-radius: var(--radius-sm); padding: 14px 24px; border: 1px solid transparent; transition: opacity 0.15s ease, transform 0.1s ease; white-space: nowrap; cursor: pointer; }
+.btn:active { transform: scale(0.98); }
+.btn-black { background: var(--color-black); color: var(--color-white); }
+.btn-black:hover { opacity: 0.85; }
+.btn-white { background: var(--color-white); color: var(--color-black); }
+.btn-white:hover { opacity: 0.85; }
+.btn-outline-white { background: transparent; color: var(--color-white); border-color: var(--color-white); }
+.btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+.btn-outline { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+.btn-outline:hover { background: var(--color-bg-alt); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--color-bg-alt); padding: 96px var(--side-pad) 32px; }
+.footer-grid { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 24px; }
+.footer-brand h3 { font-size: 24px; font-weight: 500; margin-bottom: 16px; }
+.footer-brand p { font-size: 14px; color: var(--color-text); line-height: 20px; margin: 0 0 6px; }
+.footer-brand .socials { display: flex; gap: 12px; margin-top: 16px; }
+.footer-brand .socials a { width: 34px; height: 34px; border-radius: 50%; background: var(--color-white); display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border); }
+.footer-brand .socials svg { width: 16px; height: 16px; }
+.footer-col h4 { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--color-text-muted); margin-bottom: 20px; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a, .footer-col span { font-size: 14px; color: var(--color-text-muted); }
+.footer-col a:hover { color: var(--color-text); }
+.footer-note { max-width: var(--max-width); margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--color-border); text-align: center; font-size: 14px; color: var(--color-text-muted); }
+
+/* ---------- WhatsApp FAB ---------- */
+.whatsapp-fab { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.25); z-index: 200; transition: transform 0.15s ease; }
+.whatsapp-fab:hover { transform: scale(1.06); }
+.whatsapp-fab svg { width: 28px; height: 28px; fill: white; }
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--color-text-muted); }
+.breadcrumb a { color: var(--color-text-muted); cursor: pointer; }
+.breadcrumb a:hover { color: var(--color-text); }
+.breadcrumb .current { color: var(--color-text); font-weight: 500; }
+.breadcrumb .sep { color: var(--color-border); }
+
+/* ============================================================ HOME ============================================================ */
+.hero { position: relative; height: 720px; display: flex; align-items: center; justify-content: center; overflow: hidden; background-size: cover; background-position: center; }
+.hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+.hero-content { position: relative; z-index: 2; max-width: 896px; margin: 0 auto; padding: 0 var(--side-pad); text-align: center; color: white; }
+.hero-content .eyebrow { opacity: 0.9; margin-bottom: 24px; }
+.hero-content h1 { font-size: 64px; line-height: 72px; font-weight: 700; letter-spacing: -1.28px; text-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 24px; }
+.hero-content .sub { font-size: 18px; line-height: 28px; opacity: 0.9; max-width: 672px; margin: 0 auto 40px; }
+.hero-actions { display: flex; gap: 16px; justify-content: center; margin-bottom: 48px; }
+.hero-location { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.8; cursor: pointer; }
+.hero-location svg { width: 12px; height: 15px; fill: white; }
+.trust-bar { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.7); backdrop-filter: blur(6px); border-top: 1px solid rgba(255,255,255,0.3); z-index: 2; }
+.trust-bar .container { display: flex; align-items: center; justify-content: space-between; padding: 24px var(--side-pad); }
+.trust-item { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-text); }
+.trust-item svg { width: 22px; height: 21px; }
+.trust-divider { width: 1px; height: 24px; background: rgba(196,199,199,0.3); }
+
+/* ============================================================ COLLECTION ============================================================ */
+.page-header { padding: 56px var(--side-pad) 0; max-width: var(--max-width); margin: 0 auto; }
+.page-header h1 { font-size: 48px; font-weight: 700; margin: 32px 0 16px; }
+.page-header p { font-size: 18px; line-height: 28px; color: var(--color-text-muted); max-width: 672px; margin: 0; }
+.catalogue-layout { max-width: var(--max-width); margin: 0 auto; padding: 48px var(--side-pad) 96px; display: grid; grid-template-columns: 256px 1fr; gap: 56px; }
+.filters-panel h2 { font-size: 20px; font-weight: 700; }
+.filters-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--color-border); margin-bottom: 24px; }
+.filters-head button { background: none; border: none; font-size: 13px; color: var(--color-text-muted); text-decoration: underline; }
+.filter-group { margin-bottom: 28px; }
+.filter-group summary { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; cursor: pointer; padding: 4px 0; list-style: none; }
+.filter-group summary::-webkit-details-marker { display: none; }
+.filter-group summary::after { content: "▾"; color: var(--color-text-muted); transition: transform 0.15s ease; }
+.filter-group[open] summary::after { transform: rotate(180deg); }
+.filter-options { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.filter-check { display: flex; align-items: center; gap: 12px; font-size: 14px; cursor: pointer; }
+.filter-check input { width: 16px; height: 16px; accent-color: var(--color-black); }
+.material-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pill { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 6px 12px; font-size: 13px; background: var(--color-white); }
+.pill.active, .pill:hover { border-color: var(--color-text); }
+.color-swatches { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.swatch { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--color-border); cursor: pointer; position: relative; }
+.swatch.active { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.product-card { display: flex; flex-direction: column; cursor: pointer; }
+.product-card .thumb { position: relative; aspect-ratio: 4/5; border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-alt); }
+.product-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.product-card .wishlist-btn { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.9); border: none; display: flex; align-items: center; justify-content: center; }
+.product-card .wishlist-btn svg { width: 20px; height: 18px; }
+.product-card .tag { position: absolute; bottom: 16px; left: 16px; background: rgba(255,255,255,0.85); backdrop-filter: blur(4px); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: var(--radius-sm); }
+.product-card h3 { font-size: 18px; font-weight: 500; margin: 16px 0 4px; }
+.product-card .material { font-size: 14px; color: var(--color-text-muted); margin-bottom: 16px; }
+.product-card .card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--color-border); font-size: 14px; font-weight: 600; }
+.product-card .enquiry-link { display: flex; align-items: center; gap: 6px; color: #25D366; font-size: 13px; font-weight: 600; }
+.product-card .enquiry-link svg { width: 15px; height: 15px; fill: #25D366; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 64px; }
+.page-btn { width: 40px; height: 40px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.page-btn.active { background: var(--color-black); color: white; border-color: var(--color-black); }
+.page-btn:hover:not(.active) { background: var(--color-bg-alt); }
+.page-dots { padding: 0 4px; color: var(--color-text-muted); }
+
+/* ============================================================ PRODUCT DETAIL ============================================================ */
+.product-detail { max-width: var(--max-width); margin: 0 auto; padding: 24px var(--side-pad) 96px; }
+.product-detail-grid { display: grid; grid-template-columns: 662fr 466fr; gap: 24px; margin-top: 24px; }
+.gallery { display: flex; gap: 16px; }
+.thumb-col { display: flex; flex-direction: column; gap: 16px; }
+.thumb-col img { width: 96px; height: 96px; border-radius: var(--radius-sm); object-fit: cover; cursor: pointer; border: 2px solid transparent; }
+.thumb-col img.active { border-color: var(--color-text); }
+.main-image { flex: 1; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+.main-image img { width: 100%; height: 600px; object-fit: cover; }
+.product-info { padding-left: 8px; }
+.category-badge { display: inline-block; background: var(--color-bg-alt); font-size: 12px; font-weight: 600; letter-spacing: 0.6px; padding: 6px 14px; border-radius: 20px; margin-bottom: 16px; }
+.product-info h1 { font-size: 40px; font-weight: 700; margin-bottom: 12px; }
+.rating-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.stars { display: flex; gap: 2px; }
+.stars svg { width: 20px; height: 19px; fill: #1b1c1b; }
+.rating-row span { font-size: 14px; color: var(--color-text-muted); }
+.price { font-size: 28px; font-weight: 700; margin: 16px 0; }
+.product-info .desc { font-size: 16px; line-height: 26px; color: var(--color-text-muted); }
+.divider { height: 1px; background: var(--color-border); border: none; margin: 24px 0; }
+.section-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+.section-label .selected { color: var(--color-text-muted); font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 8px; }
+.colors-row { display: flex; gap: 16px; margin-bottom: 24px; }
+.color-swatch-lg { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--color-border); cursor: pointer; }
+.color-swatch-lg.active { outline: 2px solid var(--color-text); outline-offset: 3px; }
+.materials-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.material-badge { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 9px 17px; font-size: 14px; }
+.stock-row { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-bottom: 24px; color: var(--color-text); }
+.stock-row svg { width: 20px; height: 20px; fill: #2e7d32; }
+.product-actions { display: flex; gap: 16px; margin-top: 24px; }
+.product-actions .btn { flex: 1; height: 54px; }
+.product-actions .btn svg { width: 18px; height: 18px; }
+
+/* ============================================================ CUSTOM FURNITURE ============================================================ */
+.cf-hero { position: relative; height: 640px; margin: 24px var(--side-pad) 0; max-width: calc(var(--max-width) - var(--side-pad) * 2); margin-left: auto; margin-right: auto; border-radius: var(--radius-lg); overflow: hidden; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; }
+.cf-hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+.cf-hero-content { position: relative; z-index: 2; max-width: 608px; text-align: center; color: white; padding: 0 20px; }
+.cf-hero-content h1 { font-size: 48px; line-height: 56px; font-weight: 700; margin-bottom: 24px; }
+.cf-hero-content p { font-size: 18px; line-height: 28px; opacity: 0.9; margin-bottom: 32px; }
+.benefits-section { padding: 120px var(--side-pad) 0; max-width: var(--max-width); margin: 0 auto; text-align: center; }
+.benefits-section h2 { font-size: 40px; font-weight: 700; margin-bottom: 20px; }
+.benefits-section > p { font-size: 18px; color: var(--color-text-muted); max-width: 672px; margin: 0 auto 64px; }
+.bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: left; }
+.bento-card { background: var(--color-white); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-card); }
+.bento-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--color-bg-alt); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+.bento-icon svg { width: 20px; height: 20px; }
+.bento-card h3 { font-size: 20px; font-weight: 500; margin-bottom: 12px; }
+.bento-card p { font-size: 14px; line-height: 20px; color: var(--color-text-muted); margin: 0; }
+.form-section { padding: 120px var(--side-pad); max-width: var(--max-width); margin: 0 auto; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+.editorial-image { border-radius: var(--radius-lg); overflow: hidden; min-height: 600px; }
+.editorial-image img { width: 100%; height: 100%; object-fit: cover; }
+.form-card { background: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 48px; }
+.form-card h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+.form-card > p { font-size: 15px; color: var(--color-text-muted); margin: 0 0 32px; }
+.form-row { display: flex; gap: 24px; margin-bottom: 24px; }
+.form-field { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.form-field label { font-size: 13px; font-weight: 600; }
+.form-field input, .form-field select, .form-field textarea { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 14px 16px; background: var(--color-bg); color: var(--color-text); outline: none; transition: border-color 0.15s ease; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--color-text); }
+.form-field textarea { resize: vertical; min-height: 100px; }
+.dropzone { border: 2px dashed var(--color-border); border-radius: var(--radius-md); padding: 32px; text-align: center; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+.dropzone:hover, .dropzone.dragover { border-color: var(--color-text); background: var(--color-bg-alt); }
+.dropzone svg { width: 27px; height: 20px; margin: 0 auto 12px; }
+.dropzone p { margin: 0; font-size: 14px; }
+.dropzone .hint { font-size: 12px; color: var(--color-text-muted); margin-top: 4px; }
+.dropzone .filename { font-size: 13px; font-weight: 600; margin-top: 8px; }
+.form-submit { width: 100%; height: 48px; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.form-status { margin-top: 16px; font-size: 14px; text-align: center; min-height: 20px; }
+.form-status.success { color: #2e7d32; }
+.form-status.error { color: #c0392b; }
+
+/* ============================================================ Responsive ============================================================ */
+@media (max-width: 1024px) {
+  :root { --side-pad: 32px; }
+  .nav-links { display: none; }
+  .hero-content h1 { font-size: 40px; line-height: 48px; }
+  .trust-bar .container { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .trust-divider { display: none; }
+  .catalogue-layout { grid-template-columns: 1fr; }
+  .filters-panel { order: 2; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .product-detail-grid { grid-template-columns: 1fr; }
+  .gallery { flex-direction: column-reverse; }
+  .thumb-col { flex-direction: row; }
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+  .editorial-image { min-height: 320px; }
+}
+@media (max-width: 640px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .form-row { flex-direction: column; }
+  .hero-content h1 { font-size: 32px; line-height: 40px; }
+  .hero-actions { flex-direction: column; }
+  .cf-hero-content h1 { font-size: 32px; line-height: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="topnav">
+  <div class="container">
+    <a class="logo" data-nav="home" href="#home">SK Furniture</a>
+    <nav class="nav-links">
+      <a data-nav="home" href="#home">Home</a>
+      <a data-nav="collection" href="#collection">Products</a>
+      <a data-nav="custom" href="#custom">Custom Furniture</a>
+      <a data-nav="contact" href="#contact-section">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M17 17l-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a href="#" class="btn btn-black" data-whatsapp data-whatsapp-message="Hi, I'd like a WhatsApp consultation about your furniture.">Whatsapp Consultation</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ HOME PAGE ============================================================ -->
+<section class="page" id="home">
+  <div class="hero" style="background-image: url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1600')">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="eyebrow">Quality • Comfort • Style</div>
+      <h1>Timeless Furniture, Crafted for Modern Living</h1>
+      <p class="sub">Premium quality furniture with elegant designs, lasting durability and comfortable living in mind.</p>
+      <div class="hero-actions">
+        <a href="#collection" data-nav="collection" class="btn btn-white">Explore Collection</a>
+        <a href="#" class="btn btn-outline-white" data-whatsapp data-whatsapp-message="Hi, I'd like to chat on WhatsApp.">Whatsapp Us</a>
+      </div>
+      <a href="https://www.google.com/search?q=sk+furniture+vilathikulam" target="_blank" rel="noopener" class="hero-location">
+        <svg viewBox="0 0 12 15" fill="white"><path d="M6 0C2.7 0 0 2.6 0 6c0 4.5 6 9 6 9s6-4.5 6-9c0-3.4-2.7-6-6-6zm0 8.2A2.2 2.2 0 1 1 6 3.8a2.2 2.2 0 0 1 0 4.4z"/></svg>
+        Vilathikulam
+      </a>
+    </div>
+
+    <div class="trust-bar">
+      <div class="container">
+        <div class="trust-item">
+          <svg viewBox="0 0 22 21" fill="none"><path d="M11 1l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L11 15.8l-5.8 3.1 1.1-6.5L1.6 7.8l6.5-.9L11 1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Premium Quality
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 16 20" fill="none"><path d="M8 1l7 3v6c0 5-3 8.5-7 9-4-.5-7-4-7-9V4l7-3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Strong &amp; Durable
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 20 18" fill="none"><path d="M2 12v-3a8 8 0 0116 0v3M2 12a2 2 0 002 2h1v-5H3a2 2 0 00-1 .3V12zm16 0a2 2 0 01-2 2h-1v-5h3a2 2 0 011 .3V12z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Trusted Service
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COLLECTION PAGE ============================================================ -->
+<section class="page" id="collection">
+  <div class="page-header">
+    <nav class="breadcrumb">
+      <a data-nav="home" href="#home">Home</a>
+      <span class="sep">/</span>
+      <span class="current">Furniture Collection</span>
+    </nav>
+    <h1>Our Furniture Collection</h1>
+    <p>Explore our curated range of premium sofas, tables, beds and storage pieces — each crafted with quality materials and timeless design.</p>
+  </div>
+
+  <div class="catalogue-layout">
+    <aside class="filters-panel">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button type="button" data-clear-filters>Clear</button>
+      </div>
+      <details class="filter-group" open>
+        <summary>Category</summary>
+        <div class="filter-options">
+          <label class="filter-check"><input type="checkbox" name="category" value="sofas" /> Sofas &amp; Sectionals</label>
+          <label class="filter-check"><input type="checkbox" name="category" value="tables" checked /> Tables</label>
+          <label class="filter-check"><input type="checkbox" name="category" value="beds" /> Beds</label>
+          <label class="filter-check"><input type="checkbox" name="category" value="storage" /> Storage</label>
+          <label class="filter-check"><input type="checkbox" name="category" value="lighting" /> Lighting</label>
+        </div>
+      </details>
+      <details class="filter-group" open>
+        <summary>Material</summary>
+        <div class="material-pills">
+          <button type="button" class="pill">Wood</button>
+          <button type="button" class="pill">Fabric</button>
+          <button type="button" class="pill">Metal</button>
+          <button type="button" class="pill">Glass</button>
+          <button type="button" class="pill">Leather</button>
+          <button type="button" class="pill">Marble</button>
+        </div>
+      </details>
+      <details class="filter-group" open>
+        <summary>Color</summary>
+        <div class="color-swatches">
+          <div class="swatch active" style="background:#DDD3C3" title="Beige"></div>
+          <div class="swatch" style="background:#1B1C1B" title="Black"></div>
+          <div class="swatch" style="background:#FFFFFF; border-color:#c4c7c7" title="White"></div>
+          <div class="swatch" style="background:#B7A99A" title="Taupe"></div>
+          <div class="swatch" style="background:#6B6B47" title="Olive"></div>
+          <div class="swatch" style="background:#B5573A" title="Terracotta"></div>
+        </div>
+      </details>
+    </aside>
+
+    <div>
+      <div class="product-grid">
+        <div class="product-card" data-nav="product">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=800" alt="The Aalto Lounge Chair" />
+            <button class="wishlist-btn" aria-label="Add to wishlist" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 20 18" fill="none"><path d="M10 17S1.5 12 1.5 6.3C1.5 3.4 3.8 1 6.7 1c1.6 0 3 .8 3.8 2C11.3 1.8 12.7 1 14.3 1c2.9 0 5.2 2.4 5.2 5.3C19.5 12 10 17 10 17z" stroke="#1b1c1b" stroke-width="1.3"/></svg>
+            </button>
+            <span class="tag">New</span>
+          </div>
+          <h3>The Aalto Lounge Chair</h3>
+          <p class="material">Solid Walnut &amp; Bouclé</p>
+          <div class="card-foot">
+            <span>Price on Request</span>
+            <span class="enquiry-link"><svg viewBox="0 0 15 15"><path d="M7.5 0C3.4 0 0 3.4 0 7.5c0 1.3.3 2.6 1 3.7L0 15l3.9-1c1.1.6 2.3.9 3.6.9 4.1 0 7.5-3.4 7.5-7.5S11.6 0 7.5 0z"/></svg>Enquiry</span>
+          </div>
+        </div>
+
+        <div class="product-card" data-nav="product">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=800" alt="Njord Dining Table" />
+            <button class="wishlist-btn" aria-label="Add to wishlist" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 20 18" fill="none"><path d="M10 17S1.5 12 1.5 6.3C1.5 3.4 3.8 1 6.7 1c1.6 0 3 .8 3.8 2C11.3 1.8 12.7 1 14.3 1c2.9 0 5.2 2.4 5.2 5.3C19.5 12 10 17 10 17z" stroke="#1b1c1b" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+          <h3>Njord Dining Table</h3>
+          <p class="material">Travertine &amp; Brushed Steel</p>
+          <div class="card-foot">
+            <span>Price on Request</span>
+            <span class="enquiry-link"><svg viewBox="0 0 15 15"><path d="M7.5 0C3.4 0 0 3.4 0 7.5c0 1.3.3 2.6 1 3.7L0 15l3.9-1c1.1.6 2.3.9 3.6.9 4.1 0 7.5-3.4 7.5-7.5S11.6 0 7.5 0z"/></svg>Enquiry</span>
+          </div>
+        </div>
+
+        <div class="product-card" data-nav="product">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=800" alt="Olara Modular Sofa" />
+            <button class="wishlist-btn" aria-label="Add to wishlist" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 20 18" fill="none"><path d="M10 17S1.5 12 1.5 6.3C1.5 3.4 3.8 1 6.7 1c1.6 0 3 .8 3.8 2C11.3 1.8 12.7 1 14.3 1c2.9 0 5.2 2.4 5.2 5.3C19.5 12 10 17 10 17z" stroke="#1b1c1b" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+          <h3>Olara Modular Sofa</h3>
+          <p class="material">Linen Blend, Multiple Configurations</p>
+          <div class="card-foot">
+            <span>Price on Request</span>
+            <span class="enquiry-link"><svg viewBox="0 0 15 15"><path d="M7.5 0C3.4 0 0 3.4 0 7.5c0 1.3.3 2.6 1 3.7L0 15l3.9-1c1.1.6 2.3.9 3.6.9 4.1 0 7.5-3.4 7.5-7.5S11.6 0 7.5 0z"/></svg>Enquiry</span>
+          </div>
+        </div>
+
+        <div class="product-card" data-nav="product">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=800" alt="Vesper Sideboard" />
+            <button class="wishlist-btn" aria-label="Add to wishlist" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 20 18" fill="none"><path d="M10 17S1.5 12 1.5 6.3C1.5 3.4 3.8 1 6.7 1c1.6 0 3 .8 3.8 2C11.3 1.8 12.7 1 14.3 1c2.9 0 5.2 2.4 5.2 5.3C19.5 12 10 17 10 17z" stroke="#1b1c1b" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+          <h3>Vesper Sideboard</h3>
+          <p class="material">Smoked Oak &amp; Brass Detailing</p>
+          <div class="card-foot">
+            <span>Price on Request</span>
+            <span class="enquiry-link"><svg viewBox="0 0 15 15"><path d="M7.5 0C3.4 0 0 3.4 0 7.5c0 1.3.3 2.6 1 3.7L0 15l3.9-1c1.1.6 2.3.9 3.6.9 4.1 0 7.5-3.4 7.5-7.5S11.6 0 7.5 0z"/></svg>Enquiry</span>
+          </div>
+        </div>
+
+        <div class="product-card" data-nav="product">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1550254478-ead40cc54513?q=80&w=800" alt="Marlowe Bed Frame" />
+            <button class="wishlist-btn" aria-label="Add to wishlist" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 20 18" fill="none"><path d="M10 17S1.5 12 1.5 6.3C1.5 3.4 3.8 1 6.7 1c1.6 0 3 .8 3.8 2C11.3 1.8 12.7 1 14.3 1c2.9 0 5.2 2.4 5.2 5.3C19.5 12 10 17 10 17z" stroke="#1b1c1b" stroke-width="1.3"/></svg>
+            </button>
+            <span class="tag">Best Seller</span>
+          </div>
+          <h3>Marlowe Bed Frame</h3>
+          <p class="material">Ash Wood &amp; Bouclé Headboard</p>
+          <div class="card-foot">
+            <span>Price on Request</span>
+            <span class="enquiry-link"><svg viewBox="0 0 15 15"><path d="M7.5 0C3.4 0 0 3.4 0 7.5c0 1.3.3 2.6 1 3.7L0 15l3.9-1c1.1.6 2.3.9 3.6.9 4.1 0 7.5-3.4 7.5-7.5S11.6 0 7.5 0z"/></svg>Enquiry</span>
+          </div>
+        </div>
+
+        <div class="product-card" data-nav="product">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800" alt="Halden Console Table" />
+            <button class="wishlist-btn" aria-label="Add to wishlist" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 20 18" fill="none"><path d="M10 17S1.5 12 1.5 6.3C1.5 3.4 3.8 1 6.7 1c1.6 0 3 .8 3.8 2C11.3 1.8 12.7 1 14.3 1c2.9 0 5.2 2.4 5.2 5.3C19.5 12 10 17 10 17z" stroke="#1b1c1b" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+          <h3>Halden Console Table</h3>
+          <p class="material">Reclaimed Teak &amp; Iron Base</p>
+          <div class="card-foot">
+            <span>Price on Request</span>
+            <span class="enquiry-link"><svg viewBox="0 0 15 15"><path d="M7.5 0C3.4 0 0 3.4 0 7.5c0 1.3.3 2.6 1 3.7L0 15l3.9-1c1.1.6 2.3.9 3.6.9 4.1 0 7.5-3.4 7.5-7.5S11.6 0 7.5 0z"/></svg>Enquiry</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pagination" aria-label="Pagination">
+        <button class="page-btn" aria-label="Previous page"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M6.5 1L2 5l4.5 4" stroke="#1b1c1b" stroke-width="1.4"/></svg></button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span class="page-dots">…</span>
+        <button class="page-btn">10</button>
+        <button class="page-btn" aria-label="Next page"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3.5 1L8 5l-4.5 4" stroke="#1b1c1b" stroke-width="1.4"/></svg></button>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRODUCT DETAIL PAGE ============================================================ -->
+<section class="page" id="product">
+  <div class="product-detail">
+    <nav class="breadcrumb">
+      <a data-nav="home" href="#home">Home</a>
+      <span class="sep">/</span>
+      <a data-nav="collection" href="#collection">Furniture Collection</a>
+      <span class="sep">/</span>
+      <span class="current">Modern 3-Seater Sofa</span>
+    </nav>
+
+    <div class="product-detail-grid">
+      <div class="gallery">
+        <div class="thumb-col">
+          <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=300" data-full="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1200" class="active" alt="Sofa angle 1" />
+          <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=300" data-full="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1200" alt="Sofa angle 2" />
+          <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=300" data-full="https://images.unsplash.com/photo-1567016432779-094069958ea5?q=80&w=1200" alt="Sofa angle 3" />
+        </div>
+        <div class="main-image">
+          <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=1200" alt="Modern 3-Seater Sofa" />
+        </div>
+      </div>
+
+      <div class="product-info">
+        <span class="category-badge">Living Room</span>
+        <h1>Modern 3-Seater Sofa</h1>
+        <div class="rating-row">
+          <div class="stars">
+            <svg viewBox="0 0 20 19" fill="#1b1c1b"><path d="M10 0l2.9 6 6.6.9-4.8 4.7 1.1 6.6L10 15l-5.8 3.2 1.1-6.6L.5 6.9 7.1 6z"/></svg>
+            <svg viewBox="0 0 20 19" fill="#1b1c1b"><path d="M10 0l2.9 6 6.6.9-4.8 4.7 1.1 6.6L10 15l-5.8 3.2 1.1-6.6L.5 6.9 7.1 6z"/></svg>
+            <svg viewBox="0 0 20 19" fill="#1b1c1b"><path d="M10 0l2.9 6 6.6.9-4.8 4.7 1.1 6.6L10 15l-5.8 3.2 1.1-6.6L.5 6.9 7.1 6z"/></svg>
+            <svg viewBox="0 0 20 19" fill="#1b1c1b"><path d="M10 0l2.9 6 6.6.9-4.8 4.7 1.1 6.6L10 15l-5.8 3.2 1.1-6.6L.5 6.9 7.1 6z"/></svg>
+            <svg viewBox="0 0 20 19" fill="#c4c7c7"><path d="M10 0l2.9 6 6.6.9-4.8 4.7 1.1 6.6L10 15l-5.8 3.2 1.1-6.6L.5 6.9 7.1 6z"/></svg>
+          </div>
+          <span>4.0 (128 reviews)</span>
+        </div>
+        <div class="price">Price on Request</div>
+        <p class="desc">A masterpiece of contemporary design, this 3-seater sofa merges minimalist aesthetics with unparalleled comfort. Upholstered in premium textured fabric, it features deep, plush seating and clean, architectural lines, perfectly suited for modern luxury living spaces.</p>
+        <hr class="divider" />
+        <div class="section-label">Colors <span class="selected" data-selected-color>Charcoal Grey</span></div>
+        <div class="colors-row">
+          <div class="color-swatch-lg active" style="background:#3d3d3d" data-color-name="Charcoal Grey"></div>
+          <div class="color-swatch-lg" style="background:#DDD3C3" data-color-name="Warm Beige"></div>
+          <div class="color-swatch-lg" style="background:#7c8a72" data-color-name="Sage Green"></div>
+        </div>
+        <div class="section-label">Materials</div>
+        <div class="materials-row">
+          <span class="material-badge">Kiln-Dried Hardwood Frame</span>
+          <span class="material-badge">Premium Bouclé Fabric</span>
+          <span class="material-badge">High-Resilience Foam</span>
+        </div>
+        <div class="stock-row">
+          <svg viewBox="0 0 20 20" fill="#2e7d32"><path d="M10 0a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5L4 10l1.4-1.4 3.1 3.1 6.1-6.1L16 7z"/></svg>
+          Ships within 4–6 weeks
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-outline">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 18S1.9 12.6 1.9 6.5C1.9 3.5 4.3 1 7.3 1c1.7 0 3.2.9 4 2.1.8-1.2 2.3-2.1 4-2.1 3 0 5.4 2.5 5.4 5.5C18.1 12.6 10 18 10 18z" stroke="#1b1c1b" stroke-width="1.4"/></svg>
+            Add to Wishlist
+          </button>
+          <a href="#" class="btn btn-black" data-whatsapp data-whatsapp-message="Hi, I'm interested in the Modern 3-Seater Sofa. Could you share more details?">
+            <svg viewBox="0 0 18 18" fill="white"><path d="M9 0C4 0 0 4 0 9c0 1.6.4 3.1 1.2 4.5L0 18l4.6-1.2C6 17.6 7.5 18 9 18c5 0 9-4 9-9s-4-9-9-9z"/></svg>
+            Enquire Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CUSTOM FURNITURE PAGE ============================================================ -->
+<section class="page" id="custom">
+  <div class="cf-hero" style="background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600')">
+    <div class="cf-hero-overlay"></div>
+    <div class="cf-hero-content">
+      <h1>Design Your Dream Furniture Piece</h1>
+      <p>Work with our craftsmen to create a bespoke piece, tailored exactly to your size, color and material preferences.</p>
+      <a href="#quote-form" class="btn btn-white">Get Started</a>
+    </div>
+  </div>
+
+  <section class="benefits-section">
+    <h2>Made Exactly For You</h2>
+    <p>Every custom piece is built from scratch by our in-house artisans, so nothing about your furniture is off-the-shelf.</p>
+    <div class="bento-grid">
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 20 12" fill="none"><path d="M1 6h18M1 1v10M19 1v10" stroke="#1b1c1b" stroke-width="1.4"/></svg></div>
+        <h3>Custom Size</h3>
+        <p>Tell us your exact dimensions and we'll build a piece that fits your space perfectly, down to the centimeter.</p>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#1b1c1b" stroke-width="1.4"/></svg></div>
+        <h3>Any Color</h3>
+        <p>Choose from our curated palette or bring a swatch of your own — we'll match it precisely.</p>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 18 19" fill="none"><path d="M9 1v17M1 9.5h16" stroke="#1b1c1b" stroke-width="1.4"/></svg></div>
+        <h3>Premium Materials</h3>
+        <p>Solid hardwoods, natural stone and top-grain leathers, sourced and finished to SK Furniture standards.</p>
+      </div>
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 19 18" fill="none"><path d="M9.5 1l3 6 6 1-4.5 4.5 1 6-5.5-3-5.5 3 1-6L1 8l6-1z" stroke="#1b1c1b" stroke-width="1.2"/></svg></div>
+        <h3>Your Design</h3>
+        <p>Have a sketch or inspiration photo? Share it with our design team and we'll bring it to life.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="quote-form">
+    <div class="form-grid">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=1200" alt="SK Furniture craftsmanship" />
+      </div>
+      <div class="form-card">
+        <h2>Request a Quote</h2>
+        <p>Tell us about your dream piece, and our design team will get back to you with an estimate.</p>
+        <form data-quote-form data-submit-label="Send Request">
+          <div class="form-row">
+            <div class="form-field"><label for="name">Name</label><input type="text" id="name" name="name" required /></div>
+            <div class="form-field"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" required /></div>
+          </div>
+          <div class="form-field" style="margin-bottom:24px;">
+            <label for="furniture-type">Furniture Type</label>
+            <select id="furniture-type" name="furnitureType">
+              <option>Sofa &amp; Sectional</option>
+              <option>Bed &amp; Headboard</option>
+              <option>Dining Table</option>
+              <option>Storage &amp; Sideboard</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label for="size">Approx. Size</label><input type="text" id="size" name="size" placeholder="e.g. 120 x 80 cm" /></div>
+            <div class="form-field"><label for="color">Preferred Color</label><input type="text" id="color" name="color" placeholder="e.g. Navy Blue" /></div>
+            <div class="form-field"><label for="material">Material Idea</label><input type="text" id="material" name="material" placeholder="e.g. Velvet" /></div>
+          </div>
+          <div class="form-field" style="margin-bottom:24px;">
+            <label for="details">Description &amp; Details</label>
+            <textarea id="details" name="details" placeholder="Tell us more about what you have in mind..."></textarea>
+          </div>
+          <div class="form-field" style="margin-bottom:24px;">
+            <label>Inspiration (Optional)</label>
+            <div class="dropzone" data-dropzone>
+              <svg viewBox="0 0 28 20" fill="none"><path d="M7 20a5 5 0 01-1-9.9A6 6 0 0117.5 6.4 5 5 0 0121 16" stroke="#656461" stroke-width="1.4"/></svg>
+              <p>Drag and drop an image, or click to browse</p>
+              <p class="hint">PNG or JPG, up to 10MB</p>
+              <p class="filename" data-dropzone-filename></p>
+            </div>
+            <input type="file" name="inspiration" accept="image/png,image/jpeg" data-dropzone-input hidden />
+          </div>
+          <button type="submit" class="btn btn-black form-submit">
+            Send Request
+            <svg viewBox="0 0 12 12" fill="white"><path d="M1 6h10M6 1l5 5-5 5" stroke="white" stroke-width="1.4"/></svg>
+          </button>
+          <p class="form-status" data-form-status></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ FOOTER (shared) ============ -->
+<footer class="site-footer" id="contact-section">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>SK Furniture</h3>
+      <p>© 2024 SK Furniture. All rights reserved.</p>
+      <p>Vilathikulam · <a href="mailto:skfurniturevilathikulam@gmail.com">skfurniturevilathikulam@gmail.com</a></p>
+      <p>Phone: <a href="tel:+917397099108">+91 73970 99108</a></p>
+      <div class="socials">
+        <a href="https://instagram.com/skfurniturevilathikulam/?hl=en" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="#1b1c1b"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 2 .3 2.4.5.6.2 1 .5 1.5 1 .4.4.7.9 1 1.5.2.4.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 2-.5 2.4-.2.6-.5 1-1 1.5-.4.4-.9.7-1.5 1-.4.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-2-.3-2.4-.5-.6-.2-1-.5-1.5-1-.4-.4-.7-.9-1-1.5-.2-.4-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-2 .5-2.4.2-.6.5-1 1-1.5.4-.4.9-.7 1.5-1 .4-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2zm0 5.3a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.4a2.9 2.9 0 110-5.8 2.9 2.9 0 010 5.8zm5.7-7.6a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0z"/></svg>
+        </a>
+        <a href="#" data-whatsapp data-whatsapp-message="Hi, I'd like to know more about SK Furniture." aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="#1b1c1b"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 14.9 3.7 13.5 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>COLLECTIONS</h4>
+      <ul>
+        <li><a data-nav="collection" href="#collection">Sofas</a></li>
+        <li><a data-nav="collection" href="#collection">Beds</a></li>
+        <li><a data-nav="collection" href="#collection">Dining</a></li>
+        <li><a data-nav="custom" href="#custom">Custom Furniture</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>GET IN TOUCH</h4>
+      <ul>
+        <li><a href="https://www.google.com/search?q=sk+furniture+vilathikulam" target="_blank" rel="noopener">Find us on Google</a></li>
+        <li><a href="#" data-whatsapp data-whatsapp-message="Hi, I'd like to get in touch.">Chat on WhatsApp</a></li>
+        <li><a href="mailto:skfurniturevilathikulam@gmail.com">Email Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>SUPPORT</h4>
+      <ul>
+        <li><span>Shipping Policy</span></li>
+        <li><span>Terms of Service</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp-fab" data-whatsapp data-whatsapp-message="Hi, I'd like to chat about your furniture.">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.1 14.9 3.7 13.5 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4.1-.1.1-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.4 3.8 3.4.5.2.9.4 1.3.5.5.2 1 .1 1.4.1.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+// ============================================================
+// SITE CONFIG — the only two values you should ever need to edit
+// ============================================================
+const WHATSAPP_NUMBER = "917397099108";
+const GOOGLE_SHEETS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxez7JzmSVgH9YkEMx3OFgpve4nBkgXCn7gLuwb6oKcMptu7-WrgqbT58HX7ywALcXZEw/exec";
+
+// ============================================================
+// Smooth-scroll nav — all sections are stacked on one page,
+// clicking a nav link just scrolls to that section.
+// ============================================================
+document.addEventListener("click", (e) => {
+  const navEl = e.target.closest("[data-nav], .breadcrumb a[href^='#'], a.btn[href^='#']");
+  if (!navEl) return;
+
+  const id = navEl.dataset.nav || (navEl.getAttribute("href") || "").replace("#", "");
+  const target = id && document.getElementById(id);
+  if (target) {
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth" });
+  }
+});
+
+// Highlight the nav link for whichever section is currently in view
+function initScrollSpy() {
+  const sections = ["home", "collection", "product", "custom"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const navLinks = document.querySelectorAll(".nav-links a[data-nav]");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === entry.target.id));
+        }
+      });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+
+  sections.forEach((s) => observer.observe(s));
+}
+
+// ============================================================
+// WhatsApp links
+// ============================================================
+function initWhatsAppLinks() {
+  document.querySelectorAll("[data-whatsapp]").forEach((el) => {
+    const msg = el.getAttribute("data-whatsapp-message") || "Hi, I'd like to know more about SK Furniture.";
+    el.setAttribute("href", `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+  });
+}
+
+// ============================================================
+// Collection page filters
+// ============================================================
+function initFilters() {
+  const clearBtn = document.querySelector("[data-clear-filters]");
+  if (!clearBtn) return;
+  clearBtn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-check input").forEach((cb) => (cb.checked = false));
+    document.querySelectorAll(".pill.active").forEach((p) => p.classList.remove("active"));
+    document.querySelectorAll(".swatch.active").forEach((s) => s.classList.remove("active"));
+  });
+  document.querySelectorAll(".pill").forEach((pill) => pill.addEventListener("click", () => pill.classList.toggle("active")));
+  document.querySelectorAll(".swatch").forEach((sw) => sw.addEventListener("click", () => sw.classList.toggle("active")));
+}
+
+// ============================================================
+// Product detail gallery + color select
+// ============================================================
+function initProductGallery() {
+  const mainImg = document.querySelector(".main-image img");
+  const thumbs = document.querySelectorAll(".thumb-col img");
+  if (mainImg && thumbs.length) {
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        thumbs.forEach((t) => t.classList.remove("active"));
+        thumb.classList.add("active");
+        mainImg.src = thumb.dataset.full || thumb.src;
+      });
+    });
+  }
+  const colorSwatches = document.querySelectorAll(".color-swatch-lg");
+  const selectedLabel = document.querySelector("[data-selected-color]");
+  colorSwatches.forEach((sw) => {
+    sw.addEventListener("click", () => {
+      colorSwatches.forEach((s) => s.classList.remove("active"));
+      sw.classList.add("active");
+      if (selectedLabel) selectedLabel.textContent = sw.dataset.colorName || "";
+    });
+  });
+}
+
+// ============================================================
+// Custom Furniture — dropzone
+// ============================================================
+function initDropzone() {
+  const zone = document.querySelector("[data-dropzone]");
+  const input = document.querySelector("[data-dropzone-input]");
+  const filenameEl = document.querySelector("[data-dropzone-filename]");
+  if (!zone || !input) return;
+
+  zone.addEventListener("click", () => input.click());
+  ["dragover", "dragenter"].forEach((evt) => zone.addEventListener(evt, (e) => { e.preventDefault(); zone.classList.add("dragover"); }));
+  ["dragleave", "drop"].forEach((evt) => zone.addEventListener(evt, (e) => { e.preventDefault(); zone.classList.remove("dragover"); }));
+  zone.addEventListener("drop", (e) => { if (e.dataTransfer.files.length) { input.files = e.dataTransfer.files; showFilename(); } });
+  input.addEventListener("change", showFilename);
+  function showFilename() { if (input.files.length && filenameEl) filenameEl.textContent = `Selected: ${input.files[0].name}`; }
+}
+
+// ============================================================
+// Custom Furniture — quote form -> Google Sheets
+// ============================================================
+function initQuoteForm() {
+  const form = document.querySelector("[data-quote-form]");
+  if (!form) return;
+  const statusEl = document.querySelector("[data-form-status]");
+  const submitBtn = form.querySelector("button[type=submit]");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!GOOGLE_SHEETS_ENDPOINT || GOOGLE_SHEETS_ENDPOINT.startsWith("PASTE_")) {
+      setStatus("Form isn't connected yet.", "error");
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.submittedAt = new Date().toISOString();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    try {
+      await fetch(GOOGLE_SHEETS_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      setStatus("Thanks! Your request has been sent — we'll be in touch shortly.", "success");
+      form.reset();
+      const filenameEl = document.querySelector("[data-dropzone-filename]");
+      if (filenameEl) filenameEl.textContent = "";
+    } catch (err) {
+      setStatus("Something went wrong sending your request. Please try again or WhatsApp us.", "error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = form.dataset.submitLabel || "Send Request";
+    }
+  });
+
+  function setStatus(msg, type) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.className = `form-status ${type}`;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initWhatsAppLinks();
+  initFilters();
+  initProductGallery();
+  initDropzone();
+  initQuoteForm();
+  initScrollSpy();
+});
+</script>
+</body>
+</html>
